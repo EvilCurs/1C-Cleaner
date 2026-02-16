@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    
+    <!-- КЛЮЧЕВЫЕ НАСТРОЙКИ ДЛЯ АВТОНОМНОГО EXE -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    
+    <!-- ВАЖНО: ОБРЕЗКУ НУЖНО ВЫКЛЮЧИТЬ для WPF -->
+    <PublishTrimmed>false</PublishTrimmed>
+    
+    <!-- Оптимизация (безопасная) -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    
+    <!-- Имя файла -->
+    <AssemblyName>1C Cleaner</AssemblyName>
+    <RootNamespace>DeleteCache1c</RootNamespace>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+    
+  </PropertyGroup>
+
+  <!-- Поддержка старых Windows -->
+  <PropertyGroup>
+    <UseWindowsForms>true</UseWindowsForms>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+</Project>

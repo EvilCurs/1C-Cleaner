@@ -1,0 +1,228 @@
+﻿<Window x:Class="DeleteCache1c.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Очистка кэша 1С" 
+        Height="680" 
+        Width="720"
+        MinHeight="650"
+        MinWidth="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAFAFA"
+        UseLayoutRounding="True">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <!-- Все RowDefinition без фиксированной высоты, кроме Auto -->
+            <RowDefinition Height="Auto"/> <!-- Заголовок -->
+            <RowDefinition Height="Auto"/> <!-- Освобождено места -->
+            <RowDefinition Height="Auto"/> <!-- Прогресс -->
+            <RowDefinition Height="*"/>    <!-- Лог - занимает ВСЁ оставшееся место -->
+            <RowDefinition Height="Auto"/> <!-- Опции -->
+            <RowDefinition Height="Auto"/> <!-- Кнопки -->
+        </Grid.RowDefinitions>
+        
+        <!-- Заголовок - компактный -->
+        <Border Grid.Row="0" 
+                Background="#1976D2" 
+                CornerRadius="6,6,0,0" 
+                Padding="8" 
+                Margin="0,0,0,8">
+            <TextBlock Text="Очистка кэша 1С" 
+                       FontSize="16" 
+                       FontWeight="Bold" 
+                       Foreground="White"
+                       HorizontalAlignment="Center"/>
+        </Border>
+        
+        <!-- Панель освобожденного места - УМЕНЬШЕННЫЙ РАЗМЕР -->
+        <Border Grid.Row="1" 
+                Background="#FFF3E0" 
+                BorderBrush="#FFB74D" 
+                BorderThickness="1.5" 
+                CornerRadius="6" 
+                Padding="8" 
+                Margin="0,0,0,8"
+                Height="75">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" 
+                           Text="🧹 ОСВОБОЖДЕНО МЕСТА" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           Foreground="#BF360C" 
+                           HorizontalAlignment="Center"/>
+                
+                <WrapPanel Grid.Row="1" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center" 
+                           Margin="0,5,0,0">
+                    <TextBlock x:Name="FreedSizeText" 
+                               Text="0 МБ" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="#E65100" 
+                               Margin="0,0,10,0"/>
+                    <TextBlock x:Name="FreedCountText" 
+                               Text="0 папок" 
+                               FontSize="14" 
+                               Foreground="#666" 
+                               VerticalAlignment="Center"/>
+                </WrapPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Прогресс и статус - УМЕНЬШЕННЫЙ РАЗМЕР -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="1" 
+                CornerRadius="6" 
+                Padding="8" 
+                Margin="0,0,0,8"
+                Height="70">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <ProgressBar x:Name="ProgressBar" 
+                                Grid.Column="0"
+                                Height="20" 
+                                Minimum="0"
+                                Maximum="100"
+                                Value="0"
+                                Foreground="#2196F3"
+                                Background="#E0E0E0"
+                                BorderThickness="0"
+                                Margin="0,0,8,0"/>
+                    
+                    <TextBlock x:Name="ProgressPercentageText" 
+                               Grid.Column="1"
+                               Text="0%" 
+                               FontSize="12" 
+                               FontWeight="Bold" 
+                               Foreground="#2196F3" 
+                               VerticalAlignment="Center" 
+                               MinWidth="35" 
+                               TextAlignment="Right"/>
+                </Grid>
+                
+                <TextBlock x:Name="StatusText" 
+                          Grid.Row="1"
+                          Text="Готов к работе" 
+                          FontSize="12" 
+                          Foreground="#616161" 
+                          Margin="0,5,0,0"/>
+            </Grid>
+        </Border>
+        
+        <!-- Лог очистки - АДАПТИВНЫЙ, БЕЗ ФИКСИРОВАННОЙ ВЫСОТЫ -->
+        <GroupBox Grid.Row="3" 
+                  Header="📋 Журнал операций" 
+                  BorderBrush="#BDBDBD"
+                  BorderThickness="1"
+                  Margin="0,0,0,8"
+                  Padding="5"
+                  VerticalAlignment="Stretch"
+                  HorizontalAlignment="Stretch"
+                  FontWeight="SemiBold"
+                  FontSize="12">
+            <ScrollViewer x:Name="LogScrollViewer"
+                         VerticalScrollBarVisibility="Auto" 
+                         HorizontalScrollBarVisibility="Disabled"
+                         VerticalAlignment="Stretch"
+                         HorizontalAlignment="Stretch">
+                <ListBox x:Name="LogListBox" 
+                        Background="White"
+                        BorderThickness="0"
+                        FontFamily="Consolas, Courier New, monospace"
+                        FontSize="11"
+                        Height="Auto"
+                        MaxHeight="Infinity"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="3,2"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#F0F0F0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </ScrollViewer>
+        </GroupBox>
+        
+        <!-- Дополнительные опции - КОМПАКТНЫЕ -->
+        <Border Grid.Row="4" 
+                Background="White" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="1" 
+                CornerRadius="6" 
+                Padding="8" 
+                Margin="0,0,0,8"
+                Height="60">
+            <StackPanel>
+                <TextBlock Text="⚙ Параметры очистки" FontSize="12" FontWeight="SemiBold" Foreground="#424242" Margin="0,0,0,5"/>
+                <WrapPanel>
+                    <CheckBox x:Name="RoamingCacheCheckBox" 
+                             Content="Roaming кэш" 
+                             IsChecked="True"
+                             Margin="0,0,20,0"
+                             FontSize="11"/>
+                    <CheckBox x:Name="LocalCacheCheckBox" 
+                             Content="Local кэш" 
+                             IsChecked="True"
+                             Margin="0,0,0,0"
+                             FontSize="11"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+        
+        <!-- Кнопки управления - КОМПАКТНЫЕ -->
+        <Border Grid.Row="5" 
+                Background="#F5F5F5" 
+                CornerRadius="0,0,6,6" 
+                Padding="8"
+                Height="50">
+            <StackPanel Orientation="Horizontal" 
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center">
+                <Button x:Name="DeleteCacheButton" 
+                        Content="🧹 Очистить" 
+                        Width="120" 
+                        Height="32"
+                        Margin="0,0,10,0"
+                        Background="#2196F3"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        FontSize="12"
+                        BorderThickness="0"
+                        Click="DeleteCacheButton_Click"/>
+                
+                <Button x:Name="ExitButton" 
+                        Content="✕ Выход" 
+                        Width="120" 
+                        Height="32"
+                        Background="#F44336"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        FontSize="12"
+                        BorderThickness="0"
+                        Click="ExitButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
